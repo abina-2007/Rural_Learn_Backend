@@ -25,16 +25,16 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'RuralLearn API is healthy and running.' });
 });
 
-// Serve frontend static assets
-app.use(express.static(path.join(__dirname, '..', 'frontend', 'dist')));
+// // Serve frontend static assets
+// app.use(express.static(path.join(__dirname, '..', 'frontend', 'dist')));
 
-// Wildcard route to serve React app for all other routes
-app.get('*', (req, res) => {
-  if (req.originalUrl.startsWith('/api')) {
-    return res.status(404).json({ message: 'API Route Not Found' });
-  }
-  res.sendFile(path.join(__dirname, '..', 'frontend', 'dist', 'index.html'));
-});
+// // Wildcard route to serve React app for all other routes
+// app.get('*', (req, res) => {
+//   if (req.originalUrl.startsWith('/api')) {
+//     return res.status(404).json({ message: 'API Route Not Found' });
+//   }
+//   res.sendFile(path.join(__dirname, '..', 'frontend', 'dist', 'index.html'));
+// });
 
 // Start Server
 app.listen(PORT, '0.0.0.0', () => {
